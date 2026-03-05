@@ -1,0 +1,30 @@
+[project]
+name = "qwen3-5-fine-tune"
+version = "0.1.0"
+description = "Fine-tune Qwen3.5 on Mac Silicon (MPS) with LoRA"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.4.0",
+    "transformers>=4.51.0",
+    "peft>=0.14.0",
+    "trl>=0.15.0",
+    "datasets>=3.0.0",
+    "accelerate>=1.0.0",
+    "tiktoken",
+]
+
+[tool.uv]
+package = true
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
+
+[project.scripts]
+finetune = "main:main"
+benchmark = "benchmark:main"
+infer = "infer:main"
